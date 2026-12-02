@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout idea: a quiet tile grid; the accent appears only on hover and focus. */
+  --bg: #f3f4f1;
+  --surface: #ffffff;
+  --ink: #17211e;
+  --muted: #5d6b66;
+  --line: #dde2dd;
+  --accent: #0e7c66;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1f1ec;
+  --shadow: 0 14px 30px -14px rgba(23, 33, 30, 0.35);
+  --mono-bg-l: 90%;
+  --mono-fg-l: 28%;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1715;
+    --surface: #16211e;
+    --ink: #e8efec;
+    --muted: #9db0a9;
+    --line: #26352f;
+    --accent: #3fcfb0;
+    --accent-ink: #06211b;
+    --accent-soft: #17352e;
+    --shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7);
+    --mono-bg-l: 20%;
+    --mono-fg-l: 74%;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1715;
+  --surface: #16211e;
+  --ink: #e8efec;
+  --muted: #9db0a9;
+  --line: #26352f;
+  --accent: #3fcfb0;
+  --accent-ink: #06211b;
+  --accent-soft: #17352e;
+  --shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.7);
+  --mono-bg-l: 20%;
+  --mono-fg-l: 74%;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 20px 72px;
+}
+
+header { margin-bottom: 36px; max-width: 60ch; }
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.lead { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 210px;
+  padding: 22px;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: hsl(var(--h, 160) 42% var(--mono-bg-l));
+  color: hsl(var(--h, 160) 50% var(--mono-fg-l));
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+.tile h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.25;
+  margin: 0;
+  text-wrap: balance;
+}
+.tile p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.domain {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  transition: color 0.22s ease;
+}
+.domain svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.22s ease;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.tile:hover .icon,
+.tile:focus-visible .icon {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: rotate(-6deg) scale(1.06);
+}
+.tile:hover .domain,
+.tile:focus-visible .domain { color: var(--accent); }
+.tile:hover .domain svg,
+.tile:focus-visible .domain svg { transform: translate(3px, -3px); }
+.tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .icon, .domain, .domain svg { transition: none; }
+  .tile:hover, .tile:focus-visible,
+  .tile:hover .icon, .tile:focus-visible .icon,
+  .tile:hover .domain svg, .tile:focus-visible .domain svg { transform: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <h1>Project Portfolio</h1>
+    <p class="lead">Online stores and sites I have built, maintained and extended. Select a tile to open the live site.</p>
+  </header>
+
+  <ul class="grid">
+
+    <li><a class="tile" href="https://drogeria.pl" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:200">DR</span>
+      <h2>Drogeria</h2>
+      <p>Website project.</p>
+      <span class="domain">drogeria.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://florina.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:260">FL</span>
+      <h2>Florina</h2>
+      <p>Website project.</p>
+      <span class="domain">florina.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://manufakturawboleslawcu.com/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:0">MB</span>
+      <h2>Manufaktura w Bolesławcu</h2>
+      <p>Website project.</p>
+      <span class="domain">manufakturawboleslawcu.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://skullhead.pl" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:47">SH</span>
+      <h2>Skullhead</h2>
+      <p>Website project.</p>
+      <span class="domain">skullhead.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://www.papitoenergy.com/en" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:94">PE</span>
+      <h2>Papito Energy</h2>
+      <p>Store for the brand of fitness influencer Pasha Biceps.</p>
+      <span class="domain">papitoenergy.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://icemachinesplus.com/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:141">IM</span>
+      <h2>Ice Machines Plus</h2>
+      <p>Large US client.</p>
+      <span class="domain">icemachinesplus.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://www.restaurantsupply.com/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:188">RS</span>
+      <h2>Restaurant Supply</h2>
+      <p>Large US client.</p>
+      <span class="domain">restaurantsupply.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://kitchenrestock.com/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:235">KR</span>
+      <h2>Kitchen Restock</h2>
+      <p>Large US client.</p>
+      <span class="domain">kitchenrestock.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://nutriben.es/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:282">NB</span>
+      <h2>Nutriben</h2>
+      <p>Large Spanish client.</p>
+      <span class="domain">nutriben.es<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://www.shopbritto.com" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:329">SB</span>
+      <h2>Shop Britto</h2>
+      <p>Built from scratch. The client later moved to another platform.</p>
+      <span class="domain">shopbritto.com<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://adventuresports.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:16">AS</span>
+      <h2>Adventure Sports</h2>
+      <p>Many catalog improvements and EU Omnibus price compliance.</p>
+      <span class="domain">adventuresports.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://pocwarszawa.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:63">PW</span>
+      <h2>POC Warszawa</h2>
+      <p>Many catalog improvements and EU Omnibus price compliance.</p>
+      <span class="domain">pocwarszawa.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://pmsport24.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:110">PM</span>
+      <h2>PM Sport 24</h2>
+      <p>Built around a dual-path user journey.</p>
+      <span class="domain">pmsport24.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://pitbull.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:157">PB</span>
+      <h2>Pitbull</h2>
+      <p>Mostly back-end development and custom apps.</p>
+      <span class="domain">pitbull.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://stassen.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:204">ST</span>
+      <h2>Stassen</h2>
+      <p>Front-end maintenance and a custom wishlist.</p>
+      <span class="domain">stassen.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://dobresklepymotocyklowe.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:251">DS</span>
+      <h2>Dobre Sklepy Motocyklowe</h2>
+      <p>Store locator: search by name or area, with distances and sorting.</p>
+      <span class="domain">dobresklepymotocyklowe.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+    <li><a class="tile" href="https://umakov.pl/" target="_blank" rel="noopener">
+      <span class="icon" aria-hidden="true" style="--h:298">UM</span>
+      <h2>Umakov</h2>
+      <p>Many front-end features and a custom checkout app.</p>
+      <span class="domain">umakov.pl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </a></li>
+
+  </ul>
+</main>
+</body>
+</html>
